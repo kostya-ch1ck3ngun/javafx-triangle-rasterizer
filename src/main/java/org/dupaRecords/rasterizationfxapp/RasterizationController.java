@@ -31,6 +31,10 @@ public class RasterizationController {
 
         graphicsContext = canvas.getGraphicsContext2D();
 
+        Rasterization.drawPolygon(graphicsContext, new Polygon(new Point(250, 25, Color.RED),
+                new Point(25, 500, Color.GREEN),
+                new Point(500, 500, Color.BLUE)));
+
         canvas.setOnMouseClicked(event -> {
             if (event.getButton() == MouseButton.PRIMARY) {
                 points.add(
