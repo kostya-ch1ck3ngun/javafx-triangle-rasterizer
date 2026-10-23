@@ -35,8 +35,8 @@ public class RasterizationController {
             if (event.getButton() == MouseButton.PRIMARY) {
                 points.add(
                         new Point(
-                                event.getX(),
-                                event.getY(),
+                                (int) event.getX(),
+                                (int) event.getY(),
                                 new Color(
                                         Math.random(),
                                         Math.random(),

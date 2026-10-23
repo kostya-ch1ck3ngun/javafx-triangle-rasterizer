@@ -6,21 +6,22 @@ import javafx.scene.paint.Color;
 import org.dupaRecords.models.Polygon;
 
 public class Rasterization {
-
-    public static void drawRectangle(
-            final GraphicsContext graphicsContext,
-            final int x, final int y,
-            final int width, final int height,
-            final Color color)
-    {
-        final PixelWriter pixelWriter = graphicsContext.getPixelWriter();
-
-        for (int row = y; row < y + height; ++row)
-            for (int col = x; col < x + width; ++col)
-                pixelWriter.setColor(col, row, color);
-    }
-
-    public static void drawPolygon(final GraphicsContext gc, Polygon polygon) {
-
+    public static void drawPolygon(final GraphicsContext gc, final Polygon polygon) {
+        final PixelWriter pixelWriter = gc.getPixelWriter();
+        pixelWriter.setColor(
+                polygon.getP1().getX(),
+                polygon.getP1().getY(),
+                polygon.getP1().getColor()
+        );
+        pixelWriter.setColor(
+                polygon.getP2().getX(),
+                polygon.getP2().getY(),
+                polygon.getP2().getColor()
+        );
+        pixelWriter.setColor(
+                polygon.getP3().getX(),
+                polygon.getP3().getY(),
+                polygon.getP3().getColor()
+        );
     }
 }
