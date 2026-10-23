@@ -84,6 +84,10 @@ public class Rasterization {
         double green = alpha * a.getColor().getGreen() + beta * b.getColor().getGreen() + gamma * c.getColor().getGreen();
         double blue = alpha * a.getColor().getBlue() + beta * b.getColor().getBlue() + gamma * c.getColor().getBlue();
 
+        red = Math.clamp(red, 0.0, 1.0);
+        green = Math.clamp(green, 0.0, 1.0);
+        blue = Math.clamp(blue, 0.0, 1.0);
+
         return new Color(red, green, blue, 1);
     }
 }
